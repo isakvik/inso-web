@@ -27,11 +27,19 @@ The game accepts a small set of startup flags. Unknown flags are ignored, and th
 | `ctrl+v` | Jump to the `mm:ss:mmm` timestamp in the clipboard |
 | `f5` | Enter play mode from the current playhead |
 | `shift+f5` | Enter play mode from the first hitobject's preempt window |
-| `r` | Soft reload the current beatmap |
+| `r` | Soft reload: re-read the `.osu` file and restart the script, keeping loaded assets |
 | `shift+r` | Reload the beatmap and its assets |
+| `ctrl+f5` | Refresh the map and skin dropdowns |
+| `ctrl+shift+alt+s` | Reload the current skin |
 | `z` | Jump to the first hitobject, or to the map start if already there |
 | `home` | Reset playback rate to 1x |
 | `pageup` / `pagedown` | Speed up or slow down playback in 1.5x steps |
 | mouse scroll | Scrub along the beat grid; scroll up moves backward |
+| `alt+enter` | Cycle between windowed, borderless, and exclusive fullscreen |
+| `f8` | Show or hide previous notifications |
+| `f10` | Toggle mouse keys |
+| `f12` | Save a screenshot to `screenshots/` |
+
+`f10` and `f12` are defaults, and can be rebound in the **Input** section of the editor options.
 
 The broadcaster used for synchronized play is documented in [Tournament mode](lan-tournament.md).

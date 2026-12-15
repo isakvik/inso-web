@@ -59,6 +59,7 @@ const setupSectionNavigation = ({ sectionSelector, linkSelector, sectionClassPre
         previousSection.classList.add("is-leaving");
         nextSection.classList.add("is-entering");
         nextSection.hidden = false;
+        window.scrollTo({ top: 0, behavior: "instant" });
 
         enterFrame = window.requestAnimationFrame(() => {
             if (currentSection === nextSection) {
@@ -212,11 +213,31 @@ void main() {
         gl.viewport(0, 0, width, height);
     };
 
+    const mirrorCanvas = document.querySelector(".cloud-shader-mirror");
+    const mirrorContext = mirrorCanvas?.getContext("2d");
+
+    const copyFrameToMirror = () => {
+        const isMirrorDisplayed = mirrorCanvas?.clientWidth > 0;
+
+        if (!mirrorContext || !isMirrorDisplayed) {
+            return;
+        }
+
+        if (mirrorCanvas.width !== canvas.width || mirrorCanvas.height !== canvas.height) {
+            mirrorCanvas.width = canvas.width;
+            mirrorCanvas.height = canvas.height;
+        }
+
+        mirrorContext.clearRect(0, 0, mirrorCanvas.width, mirrorCanvas.height);
+        mirrorContext.drawImage(canvas, 0, 0);
+    };
+
     const render = (time) => {
         resizeCanvas();
         gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
         gl.uniform1f(timeLocation, time);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
+        copyFrameToMirror();
     };
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -455,3 +476,36 @@ const setupDocsTreeHighlight = () => {
 };
 
 setupDocsTreeHighlight();
+
+const setupLogoLight = () => {
+    const logo = document.querySelector(".main-content-logo");
+
+    if (!logo) {
+        return;
+    }
+
+    let cursor;
+
+    const aimLightAtCursor = () => {
+        if (!cursor) {
+            return;
+        }
+
+        const { left, top } = logo.getBoundingClientRect();
+        logo.style.setProperty("--cursor-x", `${cursor.x - left}px`);
+        logo.style.setProperty("--cursor-y", `${cursor.y - top}px`);
+    };
+
+    window.addEventListener("pointermove", ({ clientX, clientY }) => {
+        cursor = { x: clientX, y: clientY };
+        aimLightAtCursor();
+    });
+    document.addEventListener("scroll", aimLightAtCursor, { capture: true, passive: true });
+    document.documentElement.addEventListener("pointerleave", () => {
+        cursor = undefined;
+        logo.style.removeProperty("--cursor-x");
+        logo.style.removeProperty("--cursor-y");
+    });
+};
+
+setupLogoLight();

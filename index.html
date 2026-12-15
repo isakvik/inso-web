@@ -42,11 +42,11 @@
                 <div class="main-content">
                     <div class="main-content-views">
                         <div class="main-content-home">
-                            <img class="main-content-logo" src="res/insooutline.png" alt="inso" />
+                            <div class="main-content-logo" role="img" aria-label="inso"></div>
                             <h2 class="home-lede">inso is a client for playing osu! beatmaps with Lua scripting and GLSL shader support. download and make maps unlike anything ever seen before.</h2>
                             <div class="home-actions">
                                 <a class="home-action home-action-primary" href="#download">download inso <span aria-hidden="true">&gt;</span></a>
-                                <a class="home-action" href="./docs/getting-started/">documentation <span aria-hidden="true">&gt;</span></a>
+                                <a class="home-action" href="./docs/getting-started/">learn more <span aria-hidden="true">&gt;</span></a>
                             </div>
                             <div class="home-gallery" data-gallery aria-label="inso showcase media">
                                 <button class="home-gallery-control home-gallery-previous" type="button" aria-label="previous media">
@@ -94,7 +94,7 @@
                                     </a>
                                     <div class="download-instructions">
                                         <h2>SETUP</h2>
-                                        <p>Unzip the archive and add your songs to the <code>songs/</code> folder. Run <code>inso.exe</code> after extracting.</p>
+                                        <p>unzip the archive and add your songs to the <code>songs/</code> folder. run <code>inso.exe</code> after extracting.</p>
                                     </div>
                                 </div>
                                 <div class="download-option">
@@ -110,17 +110,17 @@
                                     </a>
                                     <div class="download-instructions">
                                         <h2>SETUP</h2>
-                                        <p>Install <code>libasound2</code> and ensure <code>libGL</code> and supported graphics drivers are available.</p>
-                                        <p>Unzip the archive and add your songs to the <code>songs/</code> folder. Run <code>inso</code> after extracting.</p>
+                                        <p>install <code>libasound2</code> and ensure <code>libGL</code> and supported graphics drivers are available.</p>
+                                        <p>unzip the archive and add your songs to the <code>songs/</code> folder. run <code>inso</code> after extracting.</p>
                                     </div>
                                 </div>
                             </div>
                             <p>older versions can be found on the <a href="https://github.com/isakvik/inso/releases" target="_blank" rel="noopener">releases page</a>.</p>
 
                             <div class="download-notes">
-                                <h2>IF SOMETHING GOES WRONG</h2>
-                                <p>If you run into problems, ensure you have your latest graphics drivers; they may improve OpenGL support and/or performance.</p>
-                                <p>If the issue persists, report it on the <a href="https://github.com/isakvik/inso/issues" target="_blank" rel="noopener">GitHub issues page</a> or ask in <a href="https://discord.com/invite/2WrxyQc" target="_blank" rel="noopener">Discord</a>.</p>
+                                <h2>REPORTING AN ISSUE</h2>
+                                <p>if you run into problems, ensure you have your latest graphics drivers; they may improve OpenGL support and/or performance.</p>
+                                <p>if the issue persists, report it on the <a href="https://github.com/isakvik/inso/issues" target="_blank" rel="noopener">GitHub issues page</a> or ask in <a href="https://discord.com/invite/2WrxyQc" target="_blank" rel="noopener">Discord</a>.</p>
                             </div>
                         </div>
                         <div class="main-content-maps" hidden>
@@ -139,17 +139,26 @@
                                 </a>
                             </div>
                             <div class="map-description">
-                                <p>Contains the maps for stages 2-7 of the YEAST3 tournament that ran at COE2026, along with stage -1, a bonus map.</p>
+                                <p>contains the maps for stages 2-7 of the YEAST3 tournament that ran at COE2026, along with stage -1, a bonus map.</p>
+                                <ul class="map-list">
+                                    <li><span class="map-stage">stage -1</span><span>MYUKKE. - OCCHOCO-REST-LESS <span class="map-mapper">(YokesPai)</span></span></li>
+                                    <li><span class="map-stage">stage 2</span><span>IOSYS - Marisa wa taihen na mono wo nusunde ikimashita <span class="map-mapper">(-Mo- &amp; jackylam5)</span></span></li>
+                                    <li><span class="map-stage">stage 3</span><span>DV-i - Ambiguity <span class="map-mapper">(-GN)</span></span></li>
+                                    <li><span class="map-stage">stage 4</span><span>Shinichi Atobe - Waste Land 2 <span class="map-mapper">(Nyanaro)</span></span></li>
+                                    <li><span class="map-stage">stage 5</span><span>DANCE WITH THE DEAD - Venom <span class="map-mapper">(Aery)</span></span></li>
+                                    <li><span class="map-stage">stage 6</span><span>Mili - world.execute(me); <span class="map-mapper">(Meow Mix)</span></span></li>
+                                    <li><span class="map-stage">final</span><span>SAMString - NUMA <span class="map-mapper">(everyone)</span></span></li>
+                                </ul>
                             </div>
                             <div class="map-install">
                                 <h2>INSTALL</h2>
                                 <ol>
                                     <li>download the pack above</li>
                                     <li>extract the map folders into <code>songs/</code></li>
-                                    <li>open inso and press <code>Ctrl+F5</code></li>
+                                    <li>open inso, or press <code>Ctrl+F5</code> if already open</li>
                                 </ol>
                             </div>
-                            <p class="map-contribute">have a map to add? <a href="https://discord.com/invite/2WrxyQc" target="_blank" rel="noopener">contact us on Discord</a>.</p>
+                            <p class="map-contribute">for now, contact us on <a href="https://discord.com/invite/2WrxyQc" target="_blank" rel="noopener">Discord</a> if you would like to add a new map.</p>
                         </div>
                         <div class="main-content-faq" hidden>
                             <h1>FAQ</h1>
@@ -181,42 +190,45 @@
                 </div>
             </section>
 
-            <nav class="nav" aria-label="site navigation">
-                <a class="nav-link" href="#home" aria-current="page">HOME</a>
-                <a class="nav-link" href="#download">DOWNLOAD</a>
-                <!--<a class="nav-link" href="#faq">FAQ</a>-->
-                <a class="nav-link" href="#maps">MAPS</a>
-                <a class="nav-link" href="./docs/">DOCS</a>
-                <a class="nav-icon-link nav-github" href="https://github.com/isakvik/inso" target="_blank" rel="noopener">
-                    <div class="blur">
-                        <svg width="var(--logo-size)" height="var(--logo-size)" viewBox="0 -2.5 24 24" fill="var(--source)" aria-hidden="true">
-                            <use xlink:href="#github-logo"></use>
-                        </svg>
-                    </div>
-                    <div class="logo">
-                        <svg width="var(--logo-size)" height="var(--logo-size)" viewBox="0 -2.5 24 24" fill="var(--source)" aria-hidden="true">
-                            <use xlink:href="#github-logo"></use>
-                        </svg>
-                    </div>
-                    <div>SOURCE</div>
-                </a>
-                <a class="nav-icon-link nav-discord" href="https://discord.com/invite/2WrxyQc" target="_blank" rel="noopener">
-                    <div class="blur">
-                        <svg width="var(--logo-size)" height="var(--logo-size)" viewBox="0 -48.5 256 256" fill="var(--discord)">
-                            <use xlink:href="#discord-logo"></use>
-                        </svg>
-                    </div>
-                    <div class="logo">
-                        <svg width="var(--logo-size)" height="var(--logo-size)" viewBox="0 -48.5 256 256" fill="var(--discord)">
-                            <use xlink:href="#discord-logo"></use>
-                        </svg>
-                    </div>
-                    <div class="nav-discord-link">DISCORD</div>
-                </a>
-            </nav>
-            <footer>
-                Website © -GN 2026. Thanks to all inso contributors!
-            </footer>
+            <div class="bottom-bar">
+                <canvas class="cloud-shader cloud-shader-mirror" aria-hidden="true"></canvas>
+                <nav class="nav" aria-label="site navigation">
+                    <a class="nav-link" href="#home" aria-current="page">HOME</a>
+                    <a class="nav-link" href="#download">DOWNLOAD</a>
+                    <!--<a class="nav-link" href="#faq">FAQ</a>-->
+                    <a class="nav-link" href="#maps">MAPS</a>
+                    <a class="nav-link" href="./docs/">DOCS</a>
+                    <a class="nav-icon-link nav-github" href="https://github.com/isakvik/inso" target="_blank" rel="noopener">
+                        <div class="blur">
+                            <svg viewBox="0 -2.5 24 24" fill="var(--source)" aria-hidden="true">
+                                <use xlink:href="#github-logo"></use>
+                            </svg>
+                        </div>
+                        <div class="logo">
+                            <svg viewBox="0 -2.5 24 24" fill="var(--source)" aria-hidden="true">
+                                <use xlink:href="#github-logo"></use>
+                            </svg>
+                        </div>
+                        <div>SOURCE</div>
+                    </a>
+                    <a class="nav-icon-link nav-discord" href="https://discord.com/invite/2WrxyQc" target="_blank" rel="noopener">
+                        <div class="blur">
+                            <svg viewBox="0 -48.5 256 256" fill="var(--discord)">
+                                <use xlink:href="#discord-logo"></use>
+                            </svg>
+                        </div>
+                        <div class="logo">
+                            <svg viewBox="0 -48.5 256 256" fill="var(--discord)">
+                                <use xlink:href="#discord-logo"></use>
+                            </svg>
+                        </div>
+                        <div class="nav-discord-link">DISCORD</div>
+                    </a>
+                </nav>
+                <footer>
+                    Website © -GN 2026. Thanks to all inso contributors!
+                </footer>
+            </div>
         </div>
 
         <svg

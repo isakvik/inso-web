@@ -6,7 +6,7 @@ order: 60
 
 inso loads one Lua entry point per mapset. The script can react to playback, change hitobjects, create drawables, drive shaders, and build effects around the normal osu! map.
 
-## connect a script
+## wiring up a script
 
 Point to a plain Lua filename from the map's `.inso` file:
 
@@ -99,7 +99,7 @@ function on_init()
 end
 ```
 
-Events scheduled during `on_init` persist and replay when the editor seeks backward. Events scheduled from another callback are one-shot, and you must reload the map with `Ctrl+R` to have them reapply correctly. `schedule_event` is the named-event version, while `schedule_at` and `schedule_after` take functions directly.
+Events scheduled during `on_init` persist and replay when the editor seeks backward. Events scheduled from another callback are one-shot, and you must reload the map with `R` to have them reapply correctly. `schedule_event` is the named-event version, while `schedule_at` and `schedule_after` take functions directly.
 
 ## manipulating hitobjects
 
