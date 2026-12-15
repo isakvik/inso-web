@@ -32,7 +32,7 @@ songs/
     normal-hitnormal.wav
 ```
 
-The `.inso` file connects the map to its Lua entry point, shaders, render targets, and other resources. See the [.inso file format](inso-file-format.md), the [shader guide](shader-guide.md), and the [lua guide](lua-guide.md) for how to start integrating these.
+The `.inso` file connects the map to its Lua entry point, shaders, render targets, and other resources. See the [.inso file format](inso-file-format.md), the [shader guide](shader-guide.md), and the [Lua guide](lua-guide.md) for how to start integrating these.
 
 Tip: when a map is open in osu!, you can copy (`Ctrl+C`) a circle in the osu! editor and paste it (`Ctrl+V`) in inso to jump to that object's time. Conversely, you can copy the playhead in inso as  with `Ctrl+Shift+C`, and in the osu!stable editor, click the playhead timer in the bottom left and paste the timestamp into the window. 
 

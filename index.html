@@ -7,14 +7,14 @@
         <link rel="icon" type="image/x-icon" href="./res/favicon.ico" />
         <meta
             name="description"
-            content="The official website for inso, a circle clicker derivative that allows scripts and shaders to manipulate your beatmaps."
+            content="inso is a client for playing osu! beatmaps with Lua scripting and GLSL shader support. download and make maps unlike anything ever seen before."
         />
         <link rel="canonical" href="https://inso.minusgn.no/" />
         <!-- Open Graph / Facebook -->
         <meta property="og:title" content="inso" />
         <meta
             property="og:description"
-            content="The official website for inso, a circle clicker derivative that allows scripts and shaders to manipulate your beatmaps."
+            content="inso is a client for playing osu! beatmaps with Lua scripting and GLSL shader support. download and make maps unlike anything ever seen before."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://inso.minusgn.no/" />
@@ -23,10 +23,10 @@
         <meta property="og:locale" content="en_US" />
         <!-- Twitter -->
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="inso" />
+        <meta name="twitter:title" content="inso | programmable osu! beatmaps" />
         <meta
             name="twitter:description"
-            content="The official website for inso, a circle clicker derivative that allows scripts and shaders to manipulate your beatmaps."
+            content="inso is a client for playing osu! beatmaps with Lua scripting and GLSL shader support. download and make maps unlike anything ever seen before."
         />
         <meta name="twitter:image" content="https://inso.minusgn.no/images/insocovertn.png" />
         <link rel="preload" href="./res/OCRA.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
@@ -43,26 +43,42 @@
                     <div class="main-content-views">
                         <div class="main-content-home">
                             <img class="main-content-logo" src="res/insooutline.png" alt="inso" />
-                            <h2>The official website for inso, a circle clicker derivative that allows scripts and shaders to manipulate your beatmaps.</h2>
-                            <div class="home-gallery" aria-label="inso screenshots">
-                                <a href="./images/inso1.png" target="_blank" rel="noopener">
-                                    <img src="./images/inso1.png" alt="inso gameplay screenshot 1" />
-                                </a>
-                                <a href="./images/inso2.png" target="_blank" rel="noopener">
-                                    <img src="./images/inso2.png" alt="inso gameplay screenshot 2" />
-                                </a>
-                                <a href="./images/inso3.png" target="_blank" rel="noopener">
-                                    <img src="./images/inso3.png" alt="inso gameplay screenshot 3" />
-                                </a>
-                                <a href="./images/inso4.png" target="_blank" rel="noopener">
-                                    <img src="./images/inso4.png" alt="inso gameplay screenshot 4" />
-                                </a>
+                            <h2 class="home-lede">inso is a client for playing osu! beatmaps with Lua scripting and GLSL shader support. download and make maps unlike anything ever seen before.</h2>
+                            <div class="home-actions">
+                                <a class="home-action home-action-primary" href="#download">download inso <span aria-hidden="true">&gt;</span></a>
+                                <a class="home-action" href="./docs/getting-started/">documentation <span aria-hidden="true">&gt;</span></a>
                             </div>
-                            <h2 class="home-download"><a href="#download">Game download ></a> / <a href="#maps">Map repository ></a></h2>
+                            <div class="home-gallery" data-gallery aria-label="inso showcase media">
+                                <button class="home-gallery-control home-gallery-previous" type="button" aria-label="previous media">
+                                    <span aria-hidden="true"></span>
+                                </button>
+                                <div class="home-gallery-viewport">
+                                    <figure class="home-gallery-stage">
+                                        <div class="home-gallery-loading" role="status">loading...</div>
+                                        <a class="home-gallery-image" data-gallery-subtitle="edit mode, mod select preview" href="./images/inso1.png" target="_blank" rel="noopener">
+                                            <img src="./images/inso1.png" alt="inso gameplay screenshot 1" width="1280" height="720" decoding="async" />
+                                        </a>
+                                        <a class="home-gallery-image" data-gallery-subtitle="YEAST3 STAGE 3 (-GN)" href="./images/inso2.png" target="_blank" rel="noopener" hidden>
+                                            <img src="./images/inso2.png" alt="inso gameplay screenshot 2" width="1280" height="720" loading="lazy" decoding="async" />
+                                        </a>
+                                        <a class="home-gallery-image" data-gallery-subtitle="YEAST3 STAGE 6 (Meow Mix)" href="./images/inso3.png" target="_blank" rel="noopener" hidden>
+                                            <img src="./images/inso3.png" alt="inso gameplay screenshot 3" width="1280" height="720" loading="lazy" decoding="async" />
+                                        </a>
+                                        <a class="home-gallery-image" data-gallery-subtitle="YEAST3 FINAL STAGE (part by jackylam5)" href="./images/inso4.png" target="_blank" rel="noopener" hidden>
+                                            <img src="./images/inso4.png" alt="inso gameplay screenshot 4" width="1280" height="720" loading="lazy" decoding="async" />
+                                        </a>
+                                        <p class="home-gallery-subtitle" aria-live="polite">placeholder source: inso project / gameplay preview</p>
+                                    </figure>
+                                    <div class="home-gallery-dots" role="tablist" aria-label="select showcase media"></div>
+                                </div>
+                                <button class="home-gallery-control home-gallery-next" type="button" aria-label="next media">
+                                    <span aria-hidden="true"></span>
+                                </button>
+                            </div>
                         </div>
                         <div class="main-content-download" hidden>
-                            <h1>DOWNLOAD</h1>
-                            <p class="download-intro">inso is an osu! clone with Lua and GLSL shader support. <br/>It integrates with existing osu! beatmaps.</p>
+                            <h1>DOWNLOAD INSO</h1>
+                            <p class="download-intro">the latest stable release is <strong>v{{VERSION}}</strong>.</p>
 
                             <div class="download-options">
                                 <div class="download-option">
@@ -102,15 +118,15 @@
                             <p>older versions can be found on the <a href="https://github.com/isakvik/inso/releases" target="_blank" rel="noopener">releases page</a>.</p>
 
                             <div class="download-notes">
-                                <h2>ISSUES</h2>
+                                <h2>IF SOMETHING GOES WRONG</h2>
                                 <p>If you run into problems, ensure you have your latest graphics drivers; they may improve OpenGL support and/or performance.</p>
-                                <p>If the issue persists, please report it on the <a href="https://github.com/isakvik/inso/issues" target="_blank" rel="noopener">GitHub issues page</a>, or in the Discord.</p>
+                                <p>If the issue persists, report it on the <a href="https://github.com/isakvik/inso/issues" target="_blank" rel="noopener">GitHub issues page</a> or ask in <a href="https://discord.com/invite/2WrxyQc" target="_blank" rel="noopener">Discord</a>.</p>
                             </div>
                         </div>
                         <div class="main-content-maps" hidden>
                             <h1>MAPS</h1>
                             <div class="map-option">
-                                <a class="download-button" href="./downloads/maps/YEAST3.-.ALL.STAGE.DATAPACK.zip" download>
+                                <a class="download-button" href="{{YEAST3_DOWNLOAD_URL}}">
                                     <span class="download-action">MAP PACK</span>
                                     <strong>YEAST3</strong>
                                     <span class="download-map">ALL STAGE DATAPACK</span>
@@ -118,27 +134,57 @@
                                         <use xlink:href="#download-icon"></use>
                                     </svg>
                                 </a>
-                                <a class="map-preview" href="./downloads/maps/YEAST3.-.ALL.STAGE.DATAPACK.zip" download aria-label="Download the YEAST3 all stage datapack">
+                                <a class="map-preview" href="{{YEAST3_DOWNLOAD_URL}}" aria-label="Download the YEAST3 all stage datapack">
                                     <img src="./images/yeast.png" alt="YEAST3 map pack artwork" />
                                 </a>
                             </div>
                             <div class="map-description">
                                 <p>Contains the maps for stages 2-7 of the YEAST3 tournament that ran at COE2026, along with stage -1, a bonus map.</p>
                             </div>
-                            <h3>If you have a map to add to the list, please contact us on Discord for now!</h3>
+                            <div class="map-install">
+                                <h2>INSTALL</h2>
+                                <ol>
+                                    <li>download the pack above</li>
+                                    <li>extract the map folders into <code>songs/</code></li>
+                                    <li>open inso and press <code>Ctrl+F5</code></li>
+                                </ol>
+                            </div>
+                            <p class="map-contribute">have a map to add? <a href="https://discord.com/invite/2WrxyQc" target="_blank" rel="noopener">contact us on Discord</a>.</p>
                         </div>
                         <div class="main-content-faq" hidden>
                             <h1>FAQ</h1>
-                            <p>...</p>
+                            <p class="section-intro">short answers to the questions that usually come up before downloading or making a map.</p>
+                            <dl class="faq-list">
+                                <div class="faq-item">
+                                    <dt>what is inso?</dt>
+                                    <dd>inso is a separate client for osu! beatmaps. it adds Lua scripting and GLSL shaders so maps can include custom visuals, interactions, and behavior.</dd>
+                                </div>
+                                <div class="faq-item">
+                                    <dt>do i need special maps?</dt>
+                                    <dd>no. inso can load existing osu! beatmaps. an <code>.inso</code> file is optional and adds inso-specific metadata such as scripts, shaders, and render targets.</dd>
+                                </div>
+                                <div class="faq-item">
+                                    <dt>where do i put maps and assets?</dt>
+                                    <dd>keep <code>songs/</code>, <code>skins/</code>, and <code>shaders/</code> beside the inso executable. inso discovers them on startup, and <code>Ctrl+F5</code> refreshes the lists.</dd>
+                                </div>
+                                <div class="faq-item">
+                                    <dt>how do i start making a map?</dt>
+                                    <dd>create or edit a map in osu!stable, open it in inso, and follow the <a href="./docs/getting-started/">getting started guide</a>. then use the <a href="./docs/inso-file-format/">.inso file format</a>, <a href="./docs/lua-guide/">Lua guide</a>, and <a href="./docs/shader-guide/">shader guide</a>.</dd>
+                                </div>
+                                <div class="faq-item">
+                                    <dt>where can i get help?</dt>
+                                    <dd>report reproducible bugs on <a href="https://github.com/isakvik/inso/issues" target="_blank" rel="noopener">GitHub issues</a>, or ask questions and share work in <a href="https://discord.com/invite/2WrxyQc" target="_blank" rel="noopener">Discord</a>.</dd>
+                                </div>
+                            </dl>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section class="nav">
-                <a class="nav-link" href="#">HOME</a>
+            <nav class="nav" aria-label="site navigation">
+                <a class="nav-link" href="#home" aria-current="page">HOME</a>
                 <a class="nav-link" href="#download">DOWNLOAD</a>
-                <a class="nav-link" href="#faq" hidden>FAQ</a>
+                <!--<a class="nav-link" href="#faq">FAQ</a>-->
                 <a class="nav-link" href="#maps">MAPS</a>
                 <a class="nav-link" href="./docs/">DOCS</a>
                 <a class="nav-icon-link nav-github" href="https://github.com/isakvik/inso" target="_blank" rel="noopener">
@@ -154,7 +200,7 @@
                     </div>
                     <div>SOURCE</div>
                 </a>
-                <a class="nav-icon-link nav-discord" href="https://discord.com/invite/2WrxyQc" target="_blank" >
+                <a class="nav-icon-link nav-discord" href="https://discord.com/invite/2WrxyQc" target="_blank" rel="noopener">
                     <div class="blur">
                         <svg width="var(--logo-size)" height="var(--logo-size)" viewBox="0 -48.5 256 256" fill="var(--discord)">
                             <use xlink:href="#discord-logo"></use>
@@ -167,7 +213,7 @@
                     </div>
                     <div class="nav-discord-link">DISCORD</div>
                 </a>
-            </section>
+            </nav>
             <footer>
                 Website © -GN 2026. Thanks to all inso contributors!
             </footer>

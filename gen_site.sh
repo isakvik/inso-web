@@ -8,7 +8,7 @@ RELEASE_TAG="${RELEASE_TAG:-}"
 DOCS_GENERATOR="${DOCS_GENERATOR:-$SITE_DIR/.build/docsgen}"
 
 rm -rf "$OUT_DIR"
-mkdir -p "$OUT_DIR/downloads"
+mkdir -p "$OUT_DIR"
 
 if [[ -z "$RELEASE_TAG" ]]; then
     echo "[gen] resolving latest release for $GAME_REPO"
@@ -38,27 +38,29 @@ LUA_API_URL="${LUA_API_URL:-https://raw.githubusercontent.com/$GAME_REPO/main/do
 RELEASE_BASE="https://github.com/$GAME_REPO/releases/download/$RELEASE_TAG"
 LINUX_DOWNLOAD_URL="$RELEASE_BASE/inso-${VERSION}-linux-x64.zip"
 WINDOWS_DOWNLOAD_URL="$RELEASE_BASE/inso-${VERSION}-windows-x64.zip"
+YEAST3_DOWNLOAD_URL="$RELEASE_BASE/YEAST3.-.ALL.STAGE.DATAPACK.zip"
 RELEASE_PAGE_URL="https://github.com/$GAME_REPO/releases/tag/$RELEASE_TAG"
 
 check_release_asset() {
-    local platform="$1"
+    local asset_name="$1"
     local url="$2"
 
-    echo "[gen] checking $platform release asset"
+    echo "[gen] checking $asset_name release asset"
     if ! curl -fsSLI --retry 3 --retry-delay 1 --max-time 30 "$url" >/dev/null; then
-        echo "[gen] error: $platform release asset is unavailable: $url" >&2
+        echo "[gen] error: $asset_name release asset is unavailable: $url" >&2
         exit 1
     fi
 }
 
 check_release_asset "linux" "$LINUX_DOWNLOAD_URL"
 check_release_asset "windows" "$WINDOWS_DOWNLOAD_URL"
+check_release_asset "yeast3 map pack" "$YEAST3_DOWNLOAD_URL"
 
 for f in index.html CNAME; do
     [[ -f "$SITE_DIR/$f" ]] && cp "$SITE_DIR/$f" "$OUT_DIR/"
 done
 
-for d in res images; do
+for d in res images media; do
     [[ -d "$SITE_DIR/$d" ]] && cp -r "$SITE_DIR/$d"/. "$OUT_DIR/$d"/
 done
 
@@ -87,10 +89,6 @@ if [[ -n "$LUA_API_URL" ]]; then
     sed -i 's/with the new position in screen pixels\./with the new position in playfield (osupx) coordinates\./' "$OUT_DIR/docs/lua_api.html"
 fi
 
-if [[ -d "$SITE_DIR/downloads/maps" ]]; then
-    cp -r "$SITE_DIR/downloads/maps" "$OUT_DIR/downloads/maps"
-fi
-
 replace_placeholder() {
     local file="$1"
     local placeholder="$2"
@@ -107,6 +105,7 @@ if [[ -n "$RELEASE_TAG" ]]; then
         replace_placeholder "$file" "{{VERSION}}" "$VERSION"
         replace_placeholder "$file" "{{LINUX_DOWNLOAD_URL}}" "$LINUX_DOWNLOAD_URL"
         replace_placeholder "$file" "{{WINDOWS_DOWNLOAD_URL}}" "$WINDOWS_DOWNLOAD_URL"
+        replace_placeholder "$file" "{{YEAST3_DOWNLOAD_URL}}" "$YEAST3_DOWNLOAD_URL"
         replace_placeholder "$file" "{{RELEASE_PAGE_URL}}" "$RELEASE_PAGE_URL"
     done < <(find "$OUT_DIR" -type f -name "*.html" -print0)
 fi

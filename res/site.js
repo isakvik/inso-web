@@ -278,6 +278,115 @@ setupSectionNavigation({
     defaultSection: "home",
 });
 
+const setupImageGalleries = () => {
+    const galleries = [...document.querySelectorAll("[data-gallery]")];
+
+    for (const gallery of galleries) {
+        const images = [...gallery.querySelectorAll(".home-gallery-image")];
+        const previousButton = gallery.querySelector(".home-gallery-previous");
+        const nextButton = gallery.querySelector(".home-gallery-next");
+        const loadingIndicator = gallery.querySelector(".home-gallery-loading");
+        const dotsContainer = gallery.querySelector(".home-gallery-dots");
+        const subtitle = gallery.querySelector(".home-gallery-subtitle");
+
+        if (!images.length || !previousButton || !nextButton || !loadingIndicator || !dotsContainer || !subtitle) {
+            continue;
+        }
+
+        let currentIndex = 0;
+        const dots = [];
+
+        const updateLoadingIndicator = () => {
+            const media = images[currentIndex].querySelector("img, video");
+            const isImage = media ? media.tagName === "IMG" : false;
+
+            if (isImage && media.complete && media.naturalWidth === 0) {
+                loadingIndicator.textContent = "media unavailable";
+                loadingIndicator.hidden = false;
+                return;
+            }
+
+            const isReady = media && (isImage ? media.complete && media.naturalWidth > 0 : media.readyState >= 2);
+            loadingIndicator.hidden = Boolean(isReady);
+        };
+
+        const selectImage = (index) => {
+            currentIndex = (index + images.length) % images.length;
+            loadingIndicator.textContent = "loading...";
+
+            for (const [imageIndex, image] of images.entries()) {
+                const isHidden = imageIndex !== currentIndex;
+                image.hidden = isHidden;
+
+                if (isHidden) {
+                    for (const video of image.querySelectorAll("video")) {
+                        video.pause();
+                    }
+                }
+            }
+
+            for (const [dotIndex, dot] of dots.entries()) {
+                const isSelected = dotIndex === currentIndex;
+                dot.setAttribute("aria-selected", String(isSelected));
+                dot.tabIndex = isSelected ? 0 : -1;
+            }
+
+            subtitle.textContent = images[currentIndex].dataset.gallerySubtitle || "placeholder source: inso project";
+            updateLoadingIndicator();
+        };
+
+        for (const [index, image] of images.entries()) {
+            const dot = document.createElement("button");
+            dot.className = "home-gallery-dot";
+            dot.type = "button";
+            dot.setAttribute("role", "tab");
+            dot.setAttribute("aria-label", `show media ${index + 1}`);
+            dot.addEventListener("click", () => selectImage(index));
+            dotsContainer.append(dot);
+            dots.push(dot);
+
+            const media = image.querySelector("img, video");
+            if (!media) {
+                continue;
+            }
+
+            const updateIfCurrent = () => {
+                if (index === currentIndex) {
+                    updateLoadingIndicator();
+                }
+            };
+
+            const showMediaError = () => {
+                if (index === currentIndex) {
+                    loadingIndicator.textContent = "media unavailable";
+                    loadingIndicator.hidden = false;
+                }
+            };
+
+            media.addEventListener(media.tagName === "IMG" ? "load" : "loadeddata", updateIfCurrent);
+            media.addEventListener("error", showMediaError);
+        }
+
+        const showImage = (offset) => selectImage(currentIndex + offset);
+
+        previousButton.addEventListener("click", () => showImage(-1));
+        nextButton.addEventListener("click", () => showImage(1));
+        gallery.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                showImage(-1);
+            } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                showImage(1);
+            }
+        });
+
+        selectImage(0);
+    }
+};
+
+setupImageGalleries();
+
 const setupDocsTreeHighlight = () => {
     const tree = document.querySelector(".docs-tree-nav");
 
