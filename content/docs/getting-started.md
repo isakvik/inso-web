@@ -13,7 +13,7 @@ Download the [latest release](https://github.com/isakvik/inso/releases/latest) a
 - On Windows, add maps to the `songs/` folder and run `inso.exe`.
 - On Linux, install `libasound2` and make sure `libGL` and a supported graphics driver are available. Add maps to `songs/` and run `inso`.
 
-Run inso from its extracted folder. The game looks for `songs/`, `skins/`, and `shaders/` relative to the working directory. Songs and skins are discovered in these folders on startup and can be browsed in their dropdowns, but you can also refresh the lists at any time with `Ctrl+F5`.
+Run inso from its extracted folder. The game looks for `songs/`, `skins/`, `mods/`, and `shaders/` relative to the working directory. Songs and skins are discovered in these folders on startup and can be browsed in their dropdowns, but you can also refresh the lists at any time with `Ctrl+F5`.
 
 Maps and skins outside the normal folders can be opened with the **open external** button below their dropdowns.
 
@@ -34,6 +34,6 @@ songs/
 
 The `.inso` file connects the map to its Lua entry point, shaders, render targets, and other resources. See the [.inso file format](inso-file-format.md), the [shader guide](shader-guide.md), and the [Lua guide](lua-guide.md) for how to start integrating these.
 
-Tip: when a map is open in osu!, you can copy (`Ctrl+C`) a circle in the osu! editor and paste it (`Ctrl+V`) in inso to jump to that object's time. Conversely, you can copy the playhead in inso as  with `Ctrl+Shift+C`, and in the osu!stable editor, click the playhead timer in the bottom left and paste the timestamp into the window. 
+Tip: when a map is open in osu!, you can copy (`Ctrl+C`) a circle in the osu! editor and paste it (`Ctrl+V`) in inso to jump to that object's time. Conversely, you can copy the playhead in inso as a timestamp with `Ctrl+Shift+C`, and in the osu!stable editor, click the playhead timer in the bottom left and paste the timestamp into the window. 
 
 Also, you can copy the current ms time of the playhead in inso with `Ctrl+C`, which is useful for scripts and `.inso` metadata fields that use ms timing.

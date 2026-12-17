@@ -353,6 +353,7 @@ a:hover { color: var(--text); }
     place-items: center;
     width: var(--gallery-control-width);
     height: 4rem;
+    margin-bottom: var(--gallery-dots-height);
     padding: 0;
     border: 1px solid var(--line);
     background: var(--bg);

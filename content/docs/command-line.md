@@ -29,7 +29,7 @@ The game accepts a small set of startup flags. Unknown flags are ignored, and th
 | `shift+f5` | Enter play mode from the first hitobject's preempt window |
 | `r` | Soft reload: re-read the `.osu` file and restart the script, keeping loaded assets |
 | `shift+r` | Reload the beatmap and its assets |
-| `ctrl+f5` | Refresh the map and skin dropdowns |
+| `ctrl+f5` | Refresh the map and skin dropdowns, and the list of custom mods |
 | `ctrl+shift+alt+s` | Reload the current skin |
 | `z` | Jump to the first hitobject, or to the map start if already there |
 | `home` | Reset playback rate to 1x |

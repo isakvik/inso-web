@@ -16,6 +16,8 @@ inso --tournament songs/my-map/
 
 The path is required in tournament mode because the client has no map-selection fallback there. Use the same `.osu` file or map folder on every client. The map is loaded and prepared before the start signal arrives, and each client will display a wait screen while listening for UDP packets on port `8727`.
 
+To let players use their own settings, set `osu_install_path` in `user.ini` to the osu!stable folder on that computer. Tournament mode imports the volume, offset, skin, key bindings, and other matching settings from there on startup. The wait screen shows a warning if it's not set.
+
 Allow inbound UDP traffic on port `8727` through each client's firewall. The default target IP is `255.255.255.255`; use the broadcast address for the local subnet if needed.
 
 ## Send a start signal

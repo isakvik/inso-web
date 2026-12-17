@@ -10,7 +10,7 @@ Custom shaders are map resources. Declare a pipeline in the `.inso` file, then s
 
 Declare a named shader pipeline in the [inso metadata](inso-file-format.md#shaders) and add your shaders by filename to it. Any `Element`, `Drawable`, or post pass can then refer to that pipeline by name (string key).
 
-Shader files and map assets are watched while a map is open in editor or waiting mode, so any edit is picked up and reloaded automatically. Any errors found during shader compile will be printed as a notification in-game, but will continue running with the last working version of that shader.
+Shader files and map assets are watched while a map is open in the editor, so any edit is picked up and reloaded automatically. If an edit breaks a shader, the last working version keeps running and the failure is written to `inso.log`. A shader that fails to compile when the map loads is skipped, with a notification in-game. Neither includes the full compiler output, so use the [validator](#validate-before-sharing) to see what went wrong.
 
 ## A first quad shader
 
@@ -31,15 +31,6 @@ Example fragment shader that tints a map texture with a moving wave:
 
 ```glsl
 #version 460
-#ifdef BINDLESS
-#extension GL_ARB_bindless_texture : require
-
-layout(binding = 4, std430) readonly buffer textureHandles {
-    sampler2DArray textures[];
-};
-#else
-uniform sampler2DArray textures[16];
-#endif
 
 layout(std140, binding = 3) uniform globalData {
     mat3 t;
@@ -63,7 +54,7 @@ void main() {
 }
 ```
 
-The bindless and non-bindless branches are both required. inso tries the bindless variant when the graphics driver supports it and falls back to the array of sampler uniforms otherwise. Some integrated GPUs disable bindless up front, so the non-bindless branch should remain valid even when the shader was authored on a discrete GPU.
+inso adds the declaration for the `textures` array to every shader, right after the `#version` line. Don't declare it yourself, as the shader won't compile with two of them. Older shaders with an `#ifdef BINDLESS` block need that block removed for the same reason.
 
 You can then set up a Drawable Lua-side and apply the shader to it:
 
@@ -129,7 +120,7 @@ Float index `13` is stored in `params[3].y`, for example. Use `index / 4` for th
 
 ## Post-processing
 
-Post passes are fullscreen draws that sample a render target and write to another one. Capture the layers you want, declare the intermediate targets, then set up the dependency graph from `on_init`.
+Post passes are fullscreen draws that sample a render target and write to another one. Declare the intermediate targets, then set up the passes in order from `on_init`. This example blurs the whole frame at half resolution, then draws the result to the window:
 
 ```text
 [General]
@@ -154,17 +145,9 @@ Size: 50%
 
 ```lua
 function on_init()
-    Beatmap.capture_layers("scene", {
-        Layer.BACKGROUND,
-        Layer.FOREGROUND,
-        Layer.HITOBJECTS,
-        Layer.UI,
-        Layer.CURSOR
-    })
-
     Beatmap.add_post_pass{
         shader = "blur",
-        src = "scene",
+        src = "backbuffer",
         dst = "blurred",
         after = Layer.TOP
     }
@@ -184,9 +167,23 @@ A post shader reads the source slots through the block at binding `14`:
 layout(std140, binding = 14) uniform PostParams {
     uvec4 srcSlots;
 };
+
+void main() {
+    frag_color = texture(textures[srcSlots.x], uv);
+}
 ```
 
-`srcSlots.x` is the first source, `srcSlots.y` is the second, and so on. A pass can receive up to four sources. `backbuffer` is the full-frame capture and requires `Backbuffer: 1`; `screen` is the real window destination.
+`srcSlots.x` is the first source, `srcSlots.y` is the second, and so on. A pass can receive up to four sources, passed as a table: `src = { "backbuffer", "blurred" }`. `backbuffer` is the full-frame capture and requires `Backbuffer: 1`; `screen` is the real window destination.
+
+To process only some of the layers, capture them into a render target of your own and use that as the source:
+
+```lua
+function on_init()
+    Beatmap.capture_layers("scene", { Layer.HITOBJECTS, Layer.CURSOR })
+end
+```
+
+`scene` has to be declared under `[RenderTargets]` like any other target. Captured layers are no longer drawn to the frame, so draw the result back with a post pass or a fullscreen drawable. Be careful when drawing a captured target over the whole `screen`: it also covers every layer you didn't capture, including the results screen on `Layer.TOP`.
 
 Post passes should normally run after `Layer.TOP`. The platform layer is reserved for overlays that must stay above the post-processed image.
 
@@ -229,20 +226,19 @@ function on_init()
 end
 ```
 
-2d quads use a flat depth plane, so a 3d mesh should render into its own depth-cleared target instead of competing with the normal playfield depth buffer. Mesh vertices must match the packed buffer layout used by the loader: eight scalar values per vertex in `position.xyz`, `normal.xyz`, `uv.xy` order.
+2d quads use a flat depth plane, so a 3d mesh should render into its own depth-cleared target instead of competing with the normal playfield depth buffer. The vertex shader reads the mesh from the storage buffer at binding `1`. Mesh vertices must match the packed buffer layout used by the loader: eight scalar values per vertex in `position.xyz`, `normal.xyz`, `uv.xy` order.
 
 ## Validate before sharing
 
-Custom shaders that compile on one GPU can still fail elsewhere. Run the bundled validator against the map directory:
+Custom shaders that compile on one GPU can still fail elsewhere. The [game repository](https://github.com/isakvik/inso) has a validator that checks every shader pair declared in your maps against the GLSL spec. It only runs on Linux for now, and is not part of the release downloads. Build it with `./build.sh`, then run it from the repository folder with the folder your maps are in:
 
 ```text
 build/validate_shaders songs
 ```
 
-The validator checks the declared shader pairs with and without bindless textures. Before shipping a map:
+Before shipping a map:
 
 - Keep uniform values in ordinary variables, not `const` initializers.
-- Do not call `textureSize`, `imageSize`, or similar query functions on bindless samplers. Pass sizes explicitly.
 - Only enable vendor extensions that the shader actually uses.
 - Test on at least one AMD or Intel integrated GPU when possible.
 

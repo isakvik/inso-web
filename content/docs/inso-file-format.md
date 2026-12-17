@@ -20,6 +20,8 @@ FragmentShader: background.fs.glsl
 BlendMode: Alpha
 ```
 
+The first line is a header, and sections start after it. Don't leave it out, as a section that starts on the first line is skipped.
+
 Each subsection on this page corresponds to an `.inso` file section. All sections are optional. Filenames and resource names are resolved from the mapset folder.
 
 ## General
@@ -28,7 +30,7 @@ Each subsection on this page corresponds to an `.inso` file section. All section
 | --- | --- |
 | `LuaEntryPoint` | The Lua file to run for the map. Use a single filename such as `main.lua`; path separators and drive-prefix characters are rejected. |
 | `BackgroundPipeline` | The shader pipeline used for the map background. |
-| `Backbuffer` | A non-zero value enables a full-frame backbuffer that can be sampled by post-processing passes. |
+| `Backbuffer` | A non-zero value enables a full-frame backbuffer that can be sampled by post-processing passes. The frame only shows up in the window once a pass writes it to `screen`. |
 | `FixedUpdateRate` | The Lua fixed-update frequency in Hz. The default rate is 120 Hz. |
 
 ## ForceSettings
@@ -50,13 +52,13 @@ Boolean values can be written as `false`/`true` or `0`/`1`.
 
 ## Shaders
 
-Each `[[name]]` entry declares a pipeline that scripts can use by name. Shader paths are relative to the mapset unless they name a built-in shader. Values `builtin.quad`, `builtin.slider`, or `builtin.text` resolve to the builtin shaders, so you don't need to supply your own shader for steps that don't need it.
+Each `[[name]]` entry declares a pipeline that scripts can use by name. Shader paths are relative to the mapset unless they name a built-in shader. Values `builtin.quad`, `builtin.slider`, or `builtin.text` resolve to the builtin shaders, so you don't need to supply your own shader for steps that don't need it. An entry without both a vertex and a fragment shader is skipped.
 
 | key | description |
 | --- | --- |
 | `VertexShader` | Vertex shader filename |
 | `FragmentShader` | Fragment shader filename |
-| `BlendMode` | `None`, `Alpha`, `Additive`, `Max`, `Premultiplied`, or `PremultipliedOver` |
+| `BlendMode` | `None`, `Alpha`, `Additive`, `Max`, `Premultiplied`, or `PremultipliedOver`. The default is `None`. |
 | `DepthWrite` | Depth writes are disabled by default. Set this to a non-zero value to enable them. |
 
 ## Buffers
@@ -87,7 +89,7 @@ Render targets provide named off-screen textures for custom drawables and post-p
 | `Depth` | Depth is disabled by default. Set this to a non-zero value to enable it. |
 | `ClearEveryFrame` | The target is cleared every frame unless the value is `0`. |
 
-The reserved `backbuffer` and `screen` targets are available to post-processing passes when `Backbuffer: 1` is enabled.
+Post-processing passes can also use two reserved names: `screen` is the window, and `backbuffer` is the full frame, which requires `Backbuffer: 1`.
 
 ## HitObjectExtraBits
 
