@@ -1,6 +1,6 @@
 ---
 title: .inso file format
-description: for inso-specific map metadata and behavior
+description: For inso-specific map metadata and behavior
 order: 20
 ---
 

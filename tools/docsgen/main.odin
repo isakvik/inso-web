@@ -320,7 +320,7 @@ render_page :: proc(article: Article, articles: []Article, nodes: []Nav_Node) ->
 	fmt.sbprintfln(&builder, `                </aside>`)
 	fmt.sbprintfln(&builder, `                <main class="docs-content">`)
 	fmt.sbprintfln(&builder, `                    <article>`)
-	fmt.sbprintfln(&builder, `                        <h1 class="docs-path"><a class="docs-path-root" href="/docs/">documentation</a><span class="docs-path-separator">/</span><strong>%s</strong></h1>`, escape_html(article.title))
+	fmt.sbprintfln(&builder, `                        <h1 class="docs-path"><a class="docs-path-root" href="/docs/">Documentation</a><span class="docs-path-separator">/</span><strong>%s</strong></h1>`, escape_html(article.title))
 	fmt.sbprintfln(&builder, `                        %s`, article.html)
 	if is_overview {
 		render_overview_cards(&builder, nodes, articles)

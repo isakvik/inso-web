@@ -1,12 +1,12 @@
 ---
 title: Lua guide
-description: connecting scripts to events, hitobjects, drawables, and map time
+description: Connecting scripts to events, hitobjects, drawables, and map time
 order: 60
 ---
 
 inso loads one Lua entry point per mapset. The script can react to playback, change hitobjects, create drawables, drive shaders, and build effects around the normal osu! map.
 
-## wiring up a script
+## Wiring up a script
 
 Point to a plain Lua filename from the map's `.inso` file:
 
@@ -19,7 +19,7 @@ The entry point must be a filename in the mapset folder. Paths containing `/`, `
 
 Callbacks are global functions. inso checks for them after loading the file, so a local function with the right name will not become an event handler.
 
-## your first script
+## Your first script
 
 This script creates a textured drawable, attaches a small animation, and places it on the overlay:
 
@@ -44,7 +44,7 @@ Animation times are normalized from `0` to `1` by default. Use `TimeDomain.MILLI
 
 Tip: to use elements from the current skin as drawables, prepend `skin:` to the element name and omit the file extension, e.g. `skin:hitcircle`
 
-## events and time
+## Events and time
 
 The most useful callbacks are:
 
@@ -64,7 +64,7 @@ Use `on_update` for frame-based visual motion. Use `on_fixed_update` if you need
 
 The complete event list, signatures, and class reference are in the generated [Lua API reference](/docs/lua_api.html). `on_cursor_moved(x, y)` and `get_cursor_pos()` use playfield `osupx` coordinates. Convert screen pixels with `Window.px_to_osupx()` when needed.
 
-## beat-driven visuals
+## Beat-driven visuals
 
 Beatmap helpers expose timing values so effects can follow the current map instead of using a guessed bpm:
 
@@ -83,7 +83,7 @@ end
 
 `Beatmap.get_beat_proximity()` returns `1` on the beat and eases toward `0` before the next beat. `Beatmap.get_music_time_ms()`, `Beatmap.get_bpm()`, and `Beatmap.get_beat_length_ms()` are useful when the effect needs its own timing.
 
-## scheduling map-time actions
+## Scheduling map-time actions
 
 Schedule actions in music time rather than in wall-clock seconds:
 
@@ -101,7 +101,7 @@ end
 
 Events scheduled during `on_init` persist and replay when the editor seeks backward. Events scheduled from another callback are one-shot, and you must reload the map with `R` to have them reapply correctly. `schedule_event` is the named-event version, while `schedule_at` and `schedule_after` take functions directly.
 
-## manipulating hitobjects
+## Manipulating hitobjects
 
 Query visible objects and use their base position when applying motion. `set_pos` is absolute, so reading `get_base_pos` prevents frame-by-frame offsets from accumulating:
 
@@ -122,7 +122,7 @@ end
 
 Use `get_visible_incl_followpoints` when the motion should include objects whose followpoint line is visible before the object enters its own approach window. Hitobjects can also change size, timing windows, visibility, slider behavior, and custom drawables. Check the [Lua API reference](/docs/lua_api.html) for the full 
 
-## reacting to judgements
+## Reacting to judgements
 
 Judgement callbacks can observe play results, while `validate_judgement` can replace them before they are committed:
 
@@ -142,7 +142,7 @@ end
 
 Return nothing from `validate_judgement` to keep the original result. It cannot cancel a judgement with `nil`; use `Judgement.IGNORED_HIT` when an object should not affect normal scoring.
 
-## layers and post passes
+## Layers and post passes
 
 Drawables use the built-in render layers. Scripts can declare custom layers positioned relative to one of them:
 
@@ -183,7 +183,7 @@ end
 
 See the [Shader integration guide](shader-guide.md) for the matching GLSL interfaces, backbuffer setup, and render-target examples.
 
-## split scripts into files
+## Split scripts into files
 
 `load_file` loads another Lua file from the mapset folder and returns its result:
 
@@ -197,7 +197,7 @@ end
 
 This is useful for keeping reusable helpers out of the entry point. The embedded runtime opens the base, table, string, and math libraries. `io`, `os`, `package`, and `debug` are not available to map scripts.
 
-## runtime notes
+## Runtime notes
 
 - Scripts must be plain source files. Precompiled Lua bytecode is rejected.
 - Each protected callback has a 1.000.000 instruction count limiter to stop infinite loops from hanging the game.

@@ -1,12 +1,12 @@
 ---
 title: Getting started
-description: how to install, run and map
+description: How to install, run and map
 order: 10
 ---
 
 inso is a client with support for osu! beatmaps, but also adds Lua scripting and custom shaders as part of the asset pipeline.
 
-## install inso
+## Install inso
 
 Download the [latest release](https://github.com/isakvik/inso/releases/latest) and extract it to its own folder.
 
@@ -17,7 +17,7 @@ Run inso from its extracted folder. The game looks for `songs/`, `skins/`, and `
 
 Maps and skins outside the normal folders can be opened with the **open external** button below their dropdowns.
 
-## map author workflow
+## Map author workflow
 
 Create a map in osu!stable, and open it in inso with **open external**. Any changes saved to the map or relevant assets while it's open in edit mode will be applied automatically, such as reloading Lua scripts, shaders or image/sound resources. File changes are not processed while the game is in play mode.
 

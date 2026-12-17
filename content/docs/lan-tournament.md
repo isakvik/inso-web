@@ -1,12 +1,12 @@
 ---
 title: Tournament mode
-description: synchronized play across multiple clients
+description: Synchronized play across multiple clients
 order: 30
 ---
 
 Tournament mode lets several inso clients begin the same map together. It is intended for LAN events and streams where each display needs to stay in sync.
 
-## start the clients
+## Start the clients
 
 On each computer, open the same map and start the client in tournament mode:
 
@@ -18,7 +18,7 @@ The path is required in tournament mode because the client has no map-selection 
 
 Allow inbound UDP traffic on port `8727` through each client's firewall. The default target IP is `255.255.255.255`; use the broadcast address for the local subnet if needed.
 
-## send a start signal
+## Send a start signal
 
 Run `inso_lan_broadcast` on a computer that can reach the clients:
 
@@ -33,7 +33,7 @@ The wait (default `250ms`) gives the packet time to reach every client before th
 
 Clients begin from a three-second lead-in, then synchronize the map clock with real time, in contrast to regular play, which is synchronized on audio playback clock time.
 
-## abort a map
+## Abort a map
 
 ```text
 inso_lan_broadcast abort

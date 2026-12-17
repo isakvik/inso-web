@@ -1,18 +1,18 @@
 ---
 title: Shader guide
-description: defining pipelines, drawing custom effects, and post-processing
+description: Defining pipelines, drawing custom effects, and post-processing
 order: 50
 ---
 
 Custom shaders are map resources. Declare a pipeline in the `.inso` file, then select it from Lua or attach it to a post-processing pass.
 
-## the integration loop
+## The integration loop
 
 Declare a named shader pipeline in the [inso metadata](inso-file-format.md#shaders) and add your shaders by filename to it. Any `Element`, `Drawable`, or post pass can then refer to that pipeline by name (string key).
 
 Shader files and map assets are watched while a map is open in editor or waiting mode, so any edit is picked up and reloaded automatically. Any errors found during shader compile will be printed as a notification in-game, but will continue running with the last working version of that shader.
 
-## a first quad shader
+## A first quad shader
 
 The built-in quad vertex shader already creates a quad, applies transforms, and passes texture coordinates to the fragment shader. Start by registering a fragment shader with `builtin.quad`:
 
@@ -79,7 +79,7 @@ end
 
 `Element.new()` without a texture creates a white quad. Use a mapset texture name when the shader should process an image. `set_fullscreen` makes the drawable track the render target size.
 
-## engine-provided inputs
+## Engine-provided inputs
 
 The global uniform block is bound at `3`. The most useful values for ordinary effects are music time, cursor position, and the current window resolution:
 
@@ -101,7 +101,7 @@ layout(std140, binding = 3) uniform globalData {
 | `resolution` | Window size in pixels |
 | `playfieldTransform` | The current playfield transform matrix |
 
-## parameters from lua
+## Parameters from Lua
 
 `Shader.set_param` writes one of 64 shared float slots. `Shader.set_vec4` writes one of 16 shared vector slots. The buffer is shared by every shader, so reserve indices for each effect instead of letting unrelated effects overwrite each other.
 
@@ -127,7 +127,7 @@ end
 
 Float index `13` is stored in `params[3].y`, for example. Use `index / 4` for the vector and `index % 4` for its component when mapping individual float slots.
 
-## post-processing
+## Post-processing
 
 Post passes are fullscreen draws that sample a render target and write to another one. Capture the layers you want, declare the intermediate targets, then set up the dependency graph from `on_init`.
 
@@ -190,7 +190,7 @@ layout(std140, binding = 14) uniform PostParams {
 
 Post passes should normally run after `Layer.TOP`. The platform layer is reserved for overlays that must stay above the post-processed image.
 
-## custom mesh shaders
+## Custom mesh shaders
 
 Mesh shaders use a model buffer instead of the quad batch. Declare the model and a depth-enabled target in the map file:
 
@@ -231,7 +231,7 @@ end
 
 2d quads use a flat depth plane, so a 3d mesh should render into its own depth-cleared target instead of competing with the normal playfield depth buffer. Mesh vertices must match the packed buffer layout used by the loader: eight scalar values per vertex in `position.xyz`, `normal.xyz`, `uv.xy` order.
 
-## validate before sharing
+## Validate before sharing
 
 Custom shaders that compile on one GPU can still fail elsewhere. Run the bundled validator against the map directory:
 

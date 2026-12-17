@@ -1,6 +1,6 @@
 ---
-title: overview
-description: guides and reference material for making inso maps
+title: Overview
+description: Guides and reference material for making inso maps
 order: 0
 ---
 

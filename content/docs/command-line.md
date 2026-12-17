@@ -1,6 +1,6 @@
 ---
 title: Command reference
-description: available inso flags and edit mode hotkey legend
+description: Available inso flags and edit mode hotkey legend
 order: 40
 ---
 
@@ -14,7 +14,7 @@ The game accepts a small set of startup flags. Unknown flags are ignored, and th
 | `--gen-lua-docs` | Regenerates `docs/lua_api.html` and exits. Run it from the inso folder so the output is written to the expected location. |
 | `--disable-raw-input` | Disables raw input for the process. NVIDIA Nsight fails when raw input is enabled. |
 
-## edit mode keys
+## Edit mode keys
 
 | key | action |
 | --- | --- |
